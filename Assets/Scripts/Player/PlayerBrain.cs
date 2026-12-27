@@ -1,30 +1,64 @@
 using UnityEngine;
-using Game.Animations;
 using Game.Data;
-using Game.Core;
+using Game.Animations;
+using Game.States;
+using Game.Player.States;
 
-namespace Game.Player
+namespace Game.Player.Brain
 {
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerBrain : MonoBehaviour
     {
-        [SerializeField] private AnimationsControllerDataSo _data;
+        [SerializeField] private PlayerBrainDataSo _data;
 
-        PlayerDirectionController _directionController;
-        AnimationsController _animationsController;
+        private StateMachine _stateMachine;
+        private PlayerInputController _inputController;
 
         private void Awake()
         {
-            _directionController = new PlayerDirectionController(this.transform);
-            _animationsController = new AnimationsController(_data, GetComponentInChildren<Animator>());
+            _inputController = new PlayerInputController();
+            InitializeStateMachine();
+        }
+
+        private void OnEnable()
+        {
+            _inputController.PlayerInputs.ReenablePlayerInputs();
+        }
+
+        private void FixedUpdate()
+        {
+            _stateMachine.FixedTick();
         }
 
         private void Update()
         {
-            _directionController.Tick();
+            _stateMachine.Tick();
+        }
+      
+        private void OnDisable()
+        {
+            _inputController.PlayerInputs.DisablePlayerInputs();
+        }
 
-            _animationsController.ChangeAnimation((AnimationStateType.GunIdle, _directionController.CurrentDirection));
+        private void OnDestroy()
+        {
+            _inputController.PlayerInputs.Deinitialize();
+        }
+
+        private void InitializeStateMachine()
+        {
+            AnimationsController animationsController = new AnimationsController(_data.AnimationsData, GetComponentInChildren<Animator>());
+
+            PlayerLocomotionController locomotionController = new PlayerLocomotionController(_data.LocomotionData, GetComponent<Rigidbody2D>());
+            PlayerDirectionController directionController = new PlayerDirectionController(this.transform);
+
+            _stateMachine = new StateMachine();
+
+            IdleState idleState = new IdleState(_stateMachine, directionController, animationsController, _inputController, locomotionController);                      
+
+            _stateMachine.AddState(idleState);
+
+            _stateMachine.Initialize(typeof(IdleState));
         }
     }
-
 }

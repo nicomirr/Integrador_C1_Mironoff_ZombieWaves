@@ -14,6 +14,8 @@ namespace Game.Player
         public PlayerDirectionController(Transform playerTransform)
         {
             _playerTransform = playerTransform;
+
+            _currentDirection = Direction.E;
         }
 
         public void Tick()
@@ -29,13 +31,13 @@ namespace Game.Player
             Vector2 mousePositionRelativeToPlayer = (mouseWorldPos - (Vector2)_playerTransform.position).normalized;
 
             bool isNorth = (mousePositionRelativeToPlayer.x >= -0.33f && mousePositionRelativeToPlayer.x <= 0.33f) && mousePositionRelativeToPlayer.y > 0.15f;
-            bool isNorthEast = (mousePositionRelativeToPlayer.x >= 0.34f && mousePositionRelativeToPlayer.x <= 0.66f) && mousePositionRelativeToPlayer.y > 0.15f;
-            bool isNorthWest = (mousePositionRelativeToPlayer.x <= -0.34f && mousePositionRelativeToPlayer.x >= -0.66f) && mousePositionRelativeToPlayer.y > 0.15f;
+            bool isNorthEast = mousePositionRelativeToPlayer.x > 0.33f && mousePositionRelativeToPlayer.y > 0.15f;
+            bool isNorthWest = mousePositionRelativeToPlayer.x < -0.33f && mousePositionRelativeToPlayer.y > 0.15f;
             bool isSouth = (mousePositionRelativeToPlayer.x >= -0.33f && mousePositionRelativeToPlayer.x <= 0.33f) && mousePositionRelativeToPlayer.y < -0.15f;
-            bool isSouthEast = (mousePositionRelativeToPlayer.x >= 0.34f && mousePositionRelativeToPlayer.x <= 0.66f) && mousePositionRelativeToPlayer.y < -0.15f;
-            bool isSouthWest = (mousePositionRelativeToPlayer.x <= -0.34f && mousePositionRelativeToPlayer.x >= -0.66f) && mousePositionRelativeToPlayer.y < -0.15f;
-            bool isEast = mousePositionRelativeToPlayer.x >= 0.67f && (mousePositionRelativeToPlayer.y >= -0.15f && mousePositionRelativeToPlayer.y <= 0.15f);
-            bool isWest = mousePositionRelativeToPlayer.x <= -0.67f && (mousePositionRelativeToPlayer.y >= -0.15f && mousePositionRelativeToPlayer.y <= 0.15f);
+            bool isSouthEast = mousePositionRelativeToPlayer.x > 0.33f && mousePositionRelativeToPlayer.y < -0.15f;
+            bool isSouthWest = mousePositionRelativeToPlayer.x < -0.33f && mousePositionRelativeToPlayer.y < -0.15f;
+            bool isEast = mousePositionRelativeToPlayer.x > 0.33f && (mousePositionRelativeToPlayer.y >= -0.15f && mousePositionRelativeToPlayer.y <= 0.15f);
+            bool isWest = mousePositionRelativeToPlayer.x < -0.33f && (mousePositionRelativeToPlayer.y >= -0.15f && mousePositionRelativeToPlayer.y <= 0.15f);
 
 
             if (isNorth)

@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 809367f6cec8cc84d841416308550a4b, type: 3}
   m_Name: PlayerAnimationsControllerData
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.AnimationsControllerDataSo
-  _animationStates: 
+  _animationStates: 07000000

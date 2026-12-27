@@ -11,6 +11,6 @@ namespace Game.Core
         NW,
         SE,
         SW,
-        End = 8
+        End = 9
     }
 }
