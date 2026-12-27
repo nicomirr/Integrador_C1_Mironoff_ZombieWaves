@@ -38,6 +38,10 @@ namespace Game.Player.States
 
         public override void FixedUpdateState()
         {
+            Vector2 input = _inputController.PlayerInputs.Direction;
+
+            Vector2 movementDirection = _directionController.GetMovementDirection(input);
+
             _locomotionController.UpdateMovement(_inputController.PlayerInputs.Direction);
         }
     }
