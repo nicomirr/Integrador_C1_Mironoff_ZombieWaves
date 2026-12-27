@@ -1,4 +1,5 @@
 using UnityEngine;
+using Game.Core;
 using Game.Data;
 using Game.Animations;
 using Game.States;
@@ -54,9 +55,14 @@ namespace Game.Player.Brain
 
             _stateMachine = new StateMachine();
 
-            IdleState idleState = new IdleState(_stateMachine, directionController, animationsController, _inputController, locomotionController);                      
+            IdleState idleState = new IdleState(_stateMachine, directionController, animationsController, _inputController, locomotionController);
+            WalkState walkState = new WalkState(_stateMachine, directionController, animationsController, _inputController, locomotionController);
 
             _stateMachine.AddState(idleState);
+            _stateMachine.AddState(walkState);
+
+            _stateMachine.AddTransition(typeof(IdleState), PlayerSignal.Walk, typeof(WalkState));
+            _stateMachine.AddTransition(typeof(WalkState), PlayerSignal.Stop, typeof(IdleState));
 
             _stateMachine.Initialize(typeof(IdleState));
         }

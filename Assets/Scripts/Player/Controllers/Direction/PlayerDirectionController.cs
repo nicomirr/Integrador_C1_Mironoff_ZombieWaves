@@ -17,13 +17,8 @@ namespace Game.Player
 
             _currentDirection = Direction.E;
         }
-
-        public void Tick()
-        {
-            CalculateCurrentDirection();
-        }
-
-        private void CalculateCurrentDirection()
+        
+        public void CalculateCurrentDirection()
         {            
             Vector2 mousePos = Mouse.current.position.ReadValue();
             Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(mousePos);

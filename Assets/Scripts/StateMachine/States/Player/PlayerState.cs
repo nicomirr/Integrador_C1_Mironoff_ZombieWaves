@@ -19,7 +19,7 @@ namespace Game.Player.States
 
         protected void UpdateDirection()
         {
-            _directionController.Tick();
+            _directionController.CalculateCurrentDirection();
         }
 
         protected void UpdateAnimation(AnimationStateType stateType)

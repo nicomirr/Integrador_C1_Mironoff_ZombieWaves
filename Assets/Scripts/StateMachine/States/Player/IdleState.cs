@@ -32,7 +32,7 @@ namespace Game.Player.States
 
             if (_inputController.PlayerInputs.Direction != Vector2.zero)
             {
-                Emit(PlayerSignal.Move);
+                Emit(PlayerSignal.Walk);
                 return;
             }
 

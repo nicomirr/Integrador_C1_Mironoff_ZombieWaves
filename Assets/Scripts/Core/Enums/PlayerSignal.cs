@@ -3,7 +3,7 @@ namespace Game.Core
     public enum PlayerSignal
     {
         None = 0,
-        Move,
+        Walk,
         Stop,
         End = 3
     }
