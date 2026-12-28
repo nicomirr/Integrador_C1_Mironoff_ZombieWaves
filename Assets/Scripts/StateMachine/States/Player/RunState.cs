@@ -33,7 +33,7 @@ namespace Game.Player.States
 
             if (_inputController.PlayerInputs.RunReleased)
             {
-                Emit(PlayerSignal.Walk);
+                Emit(PlayerSignal.RunReleased);
                 return;
             }
 

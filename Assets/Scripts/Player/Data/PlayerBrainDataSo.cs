@@ -14,6 +14,9 @@ namespace Game.Data
         [SerializeField] private PlayerDirectionControllerDataSo _directionData;
         public PlayerDirectionControllerDataSo DirectionData => _directionData;
 
+        [SerializeField] private PlayerCombatControllerDataSo _combatData;
+        public PlayerCombatControllerDataSo CombatData => _combatData;
+
     }
 }
 

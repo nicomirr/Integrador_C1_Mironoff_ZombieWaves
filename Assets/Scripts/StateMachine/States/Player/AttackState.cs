@@ -8,17 +8,20 @@ namespace Game.Player.States
     public class AttackState : PlayerState
     {
         private readonly PlayerLocomotionController _locomotionController;
+        private readonly PlayerCombatController _combatController;
 
         public AttackState(StateMachine stateMachine, PlayerInputController inputController, PlayerDirectionController directionController, 
-            AnimationsController animationsController, PlayerLocomotionController locomotionController) 
+            AnimationsController animationsController, PlayerLocomotionController locomotionController, PlayerCombatController combatController) 
             : base(stateMachine, inputController, directionController, animationsController)
         {
             _locomotionController = locomotionController;
+            _combatController = combatController;
         }
 
         public override void EnterState()
         {
-            UpdateAnimation(Core.AnimationStateType.GunAttackRange);
+            UpdateAnimation(AnimationStateType.GunAttackRange);
+            _combatController.Attack(_directionController.AimDirection);
         }
 
         public override void UpdateState()

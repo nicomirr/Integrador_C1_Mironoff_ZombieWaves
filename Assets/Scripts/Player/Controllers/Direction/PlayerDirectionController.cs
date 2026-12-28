@@ -15,6 +15,9 @@ namespace Game.Player
         private Direction _currentDirection;
         public Direction CurrentDirection => _currentDirection;
 
+        private Vector2 _aimDirection;
+        public Vector2 AimDirection => _aimDirection;
+
         public PlayerDirectionController(PlayerDirectionControllerDataSo data, Transform playerTransform)
         {
             foreach(DirectionDataSo directionData in data.Directions)
@@ -31,6 +34,8 @@ namespace Game.Player
         {
             if (direction == Vector2.zero)
                 return;
+
+            _aimDirection = direction;
 
             _currentDirection = _directions[direction];           
         }
