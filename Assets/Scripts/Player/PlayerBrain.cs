@@ -67,7 +67,7 @@ namespace Game.Player.Brain
             _stateMachine.AddTransition(typeof(WalkState), PlayerSignal.Stop, typeof(IdleState));
             _stateMachine.AddTransition(typeof(IdleState), PlayerSignal.AimHeld, typeof(AimState));
             _stateMachine.AddTransition(typeof(WalkState), PlayerSignal.AimHeld, typeof(AimState));
-            _stateMachine.AddTransition(typeof(AimState), PlayerSignal.Stop, typeof(IdleState));
+            _stateMachine.AddTransition(typeof(AimState), PlayerSignal.AimReleased, typeof(IdleState));
             
             _stateMachine.Initialize(typeof(IdleState));
         }
