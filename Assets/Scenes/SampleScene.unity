@@ -646,7 +646,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3634760651cc2b64c818df834e25e452, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBrain
-  _data: {fileID: 11400000, guid: b740fbf6c36c7d443b26d82b2874e86a, type: 2}
+  _data: {fileID: 11400000, guid: bfe91dc1bb641664580dffb428ec7885, type: 2}
 --- !u!50 &2116052372
 Rigidbody2D:
   serializedVersion: 5

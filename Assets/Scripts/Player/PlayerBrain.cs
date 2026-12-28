@@ -51,19 +51,24 @@ namespace Game.Player.Brain
             AnimationsController animationsController = new AnimationsController(_data.AnimationsData, GetComponentInChildren<Animator>());
 
             PlayerLocomotionController locomotionController = new PlayerLocomotionController(_data.LocomotionData, GetComponent<Rigidbody2D>());
-            PlayerDirectionController directionController = new PlayerDirectionController(this.transform);
+            PlayerDirectionController directionController = new PlayerDirectionController(_data.DirectionData, this.transform);
 
             _stateMachine = new StateMachine();
 
-            IdleState idleState = new IdleState(_stateMachine, directionController, animationsController, _inputController, locomotionController);
-            WalkState walkState = new WalkState(_stateMachine, directionController, animationsController, _inputController, locomotionController);
+            IdleState idleState = new IdleState(_stateMachine, _inputController, directionController, animationsController, locomotionController);
+            WalkState walkState = new WalkState(_stateMachine, _inputController, directionController, animationsController, locomotionController);
+            AimState aimState = new AimState(_stateMachine, _inputController, directionController, animationsController, locomotionController);
 
             _stateMachine.AddState(idleState);
             _stateMachine.AddState(walkState);
-
+            _stateMachine.AddState(aimState);
+            
             _stateMachine.AddTransition(typeof(IdleState), PlayerSignal.Walk, typeof(WalkState));
             _stateMachine.AddTransition(typeof(WalkState), PlayerSignal.Stop, typeof(IdleState));
-
+            _stateMachine.AddTransition(typeof(IdleState), PlayerSignal.AimHeld, typeof(AimState));
+            _stateMachine.AddTransition(typeof(WalkState), PlayerSignal.AimHeld, typeof(AimState));
+            _stateMachine.AddTransition(typeof(AimState), PlayerSignal.Stop, typeof(IdleState));
+            
             _stateMachine.Initialize(typeof(IdleState));
         }
     }

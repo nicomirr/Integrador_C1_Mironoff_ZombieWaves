@@ -11,6 +11,9 @@ namespace Game.Data
         [SerializeField] private PlayerLocomotionControllerDataSo _locomotionData;
         public PlayerLocomotionControllerDataSo LocomotionData => _locomotionData;
 
+        [SerializeField] private PlayerDirectionControllerDataSo _directionData;
+        public PlayerDirectionControllerDataSo DirectionData => _directionData;
+
     }
 }
 

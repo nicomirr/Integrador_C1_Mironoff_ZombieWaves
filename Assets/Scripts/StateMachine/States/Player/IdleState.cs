@@ -8,14 +8,12 @@ namespace Game.Player.States
 {
     public sealed class IdleState : PlayerState
     {
-        private readonly PlayerInputController _inputController;
         private readonly PlayerLocomotionController _locomotionController;
 
-        public IdleState(StateMachine stateMachine, PlayerDirectionController directionController, AnimationsController animationsController, 
-            PlayerInputController inputController, PlayerLocomotionController locomotionController) 
-            : base(stateMachine, directionController, animationsController)
+        public IdleState(StateMachine stateMachine, PlayerInputController inputController, PlayerDirectionController directionController, 
+            AnimationsController animationsController, PlayerLocomotionController locomotionController) 
+            : base(stateMachine, inputController, directionController, animationsController)
         {
-            _inputController = inputController;
             _locomotionController = locomotionController;
         }
 
@@ -28,11 +26,17 @@ namespace Game.Player.States
 
         public override void UpdateState()
         {
-            UpdateDirection();
+            UpdateMovementDirection();
 
             if (_inputController.PlayerInputs.Direction != Vector2.zero)
             {
                 Emit(PlayerSignal.Walk);
+                return;
+            }
+
+            if(_inputController.PlayerInputs.AimHeld)
+            {
+                Emit(PlayerSignal.AimHeld);
                 return;
             }
 

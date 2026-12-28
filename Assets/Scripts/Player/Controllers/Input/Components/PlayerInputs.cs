@@ -8,8 +8,11 @@ namespace Game.Player
         private readonly GameControls _playerControls;
 
         private InputAction _moveAction;
+        private InputAction _aimAction;
       
         public Vector2 Direction => _moveAction.ReadValue<Vector2>().normalized;
+        public bool AimHeld => _aimAction.IsPressed();
+        public bool AimReleased => _aimAction.WasReleasedThisFrame();
 
         public PlayerInputs()
         {
@@ -21,6 +24,7 @@ namespace Game.Player
         private void EnablePlayerInputs()
         {
             _moveAction = _playerControls.Player.Movement;
+            _aimAction = _playerControls.Player.Aim;
 
             _playerControls.Player.Enable();
         }

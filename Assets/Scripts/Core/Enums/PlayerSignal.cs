@@ -5,6 +5,8 @@ namespace Game.Core
         None = 0,
         Walk,
         Stop,
-        End = 3
+        AimHeld,
+        AimReleased,
+        End = 5
     }
 }

@@ -1,67 +1,55 @@
+using Game.Core;
+using Game.Data;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Game.Core;
 
 namespace Game.Player
 {
     public class PlayerDirectionController
     {
-        private readonly Transform _playerTransform;
+        private readonly Dictionary<Vector2Int, Direction> _directions = new();
 
-        private Vector2 _forward;
+        private readonly Transform _playerTransform;
 
         private Direction _currentDirection;
         public Direction CurrentDirection => _currentDirection;
 
-        public PlayerDirectionController(Transform playerTransform)
+        public PlayerDirectionController(PlayerDirectionControllerDataSo data, Transform playerTransform)
         {
-            _playerTransform = playerTransform;
+            foreach(DirectionDataSo directionData in data.Directions)
+            {
+                _directions.Add(directionData.Vector, directionData.Direction);            
+            }
 
-            _currentDirection = Direction.E;
+            _currentDirection = Direction.S;
+
+            _playerTransform = playerTransform;
         }
-        
-        public void CalculateCurrentDirection()
-        {            
+
+        public void CalculateMovementDirection(Vector2Int direction)
+        {
+            if (direction == Vector2.zero)
+                return;
+
+            _currentDirection = _directions[direction];           
+        }
+
+        public void CalculateAimDirection()
+        {
             Vector2 mousePos = Mouse.current.position.ReadValue();
             Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(mousePos);
 
             Vector2 mousePositionRelativeToPlayer = (mouseWorldPos - (Vector2)_playerTransform.position).normalized;
 
-            _forward = mousePositionRelativeToPlayer;
+            int x = mousePositionRelativeToPlayer.x > 0.33f ? 1 :
+                    mousePositionRelativeToPlayer.x < -0.33f ? -1 : 0;
 
-            bool isNorth = (mousePositionRelativeToPlayer.x >= -0.33f && mousePositionRelativeToPlayer.x <= 0.33f) && mousePositionRelativeToPlayer.y > 0.15f;
-            bool isNorthEast = mousePositionRelativeToPlayer.x > 0.33f && mousePositionRelativeToPlayer.y > 0.15f;
-            bool isNorthWest = mousePositionRelativeToPlayer.x < -0.33f && mousePositionRelativeToPlayer.y > 0.15f;
-            bool isSouth = (mousePositionRelativeToPlayer.x >= -0.33f && mousePositionRelativeToPlayer.x <= 0.33f) && mousePositionRelativeToPlayer.y < -0.15f;
-            bool isSouthEast = mousePositionRelativeToPlayer.x > 0.33f && mousePositionRelativeToPlayer.y < -0.15f;
-            bool isSouthWest = mousePositionRelativeToPlayer.x < -0.33f && mousePositionRelativeToPlayer.y < -0.15f;
-            bool isEast = mousePositionRelativeToPlayer.x > 0.33f && (mousePositionRelativeToPlayer.y >= -0.15f && mousePositionRelativeToPlayer.y <= 0.15f);
-            bool isWest = mousePositionRelativeToPlayer.x < -0.33f && (mousePositionRelativeToPlayer.y >= -0.15f && mousePositionRelativeToPlayer.y <= 0.15f);
+            int y = mousePositionRelativeToPlayer.y > 0.15f ? 1 :
+                    mousePositionRelativeToPlayer.y < -0.15f ? -1 : 0;
 
-
-            if (isNorth)
-                _currentDirection = Direction.N;
-            else if (isSouth)
-                _currentDirection = Direction.S;
-            else if (isEast)
-                _currentDirection = Direction.E;
-            else if (isWest)
-                _currentDirection = Direction.W;
-            else if (isNorthEast)
-                _currentDirection = Direction.NE;
-            else if (isNorthWest)
-                _currentDirection = Direction.NW;
-            else if (isSouthEast)
-                _currentDirection = Direction.SE;
-            else if (isSouthWest)
-                _currentDirection = Direction.SW;
+            CalculateMovementDirection(new Vector2Int(x, y));
         }
 
-        public Vector2 GetMovementDirection(Vector2 input)
-        {
-            Vector2 right = new Vector2(_forward.y, -_forward.x);
-
-            return _forward * input.y + right * input.x;
-        }
     }
 }

@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45a031f4afcd0e44985f5987ad62d05, type: 3}
   m_Name: PlayerLocomotionData
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.PlayerLocomotionControllerDataSo
-  _movementData: {fileID: 0}
+  _movementData: {fileID: 11400000, guid: 9eb8928870d8ef7409a02f2249d43c25, type: 2}
