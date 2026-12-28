@@ -37,12 +37,18 @@ namespace Game.Player.States
                 return;
             }
 
+            if (_inputController.PlayerInputs.RunHeld)
+            {
+                Emit(PlayerSignal.RunHeld);
+                return;
+            }
+
             UpdateAnimation(AnimationStateType.GunWalk);
         }
 
         public override void FixedUpdateState()
         {
-            _locomotionController.UpdateMovement(_inputController.PlayerInputs.Direction);
+            _locomotionController.UpdateMovement(_inputController.PlayerInputs.Direction, false);
         }
     }
 

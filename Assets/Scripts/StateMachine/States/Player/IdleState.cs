@@ -45,7 +45,7 @@ namespace Game.Player.States
 
         public override void FixedUpdateState()
         {
-            _locomotionController.UpdateMovement(Vector2.zero);
+            _locomotionController.UpdateMovement(Vector2.zero, false);
         }
     }
 

@@ -15,9 +15,15 @@ namespace Game.Player
             _rb = rb;
         }
 
-        public void UpdateMovement(Vector2 direction)
+        public void UpdateMovement(Vector2 direction, bool isRunning)
         {
-            _rb.linearVelocity = direction * _data.MovementSpeed;
+            if(isRunning)
+            {
+                _rb.linearVelocity = direction * _data.RunSpeed;
+                return;
+            }
+
+            _rb.linearVelocity = direction * _data.WalkSpeed;
         }
     }
 

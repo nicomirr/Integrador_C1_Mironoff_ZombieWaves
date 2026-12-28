@@ -7,6 +7,9 @@ namespace Game.Core
         Stop,
         AimHeld,
         AimReleased,
-        End = 5
+        Attack,
+        RunHeld,
+        RunReleased,
+        End = 8
     }
 }

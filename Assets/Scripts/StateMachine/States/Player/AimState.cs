@@ -31,12 +31,18 @@ namespace Game.Player.States
                 return;
             }
 
+            if(_inputController.PlayerInputs.AttackPressed)
+            {
+                Emit(PlayerSignal.Attack);
+                return;
+            }
+
             UpdateAnimation(AnimationStateType.GunAim);
         }
 
         public override void FixedUpdateState()
         {
-            _locomotionController.UpdateMovement(Vector2.zero);
+            _locomotionController.UpdateMovement(Vector2.zero, false);
         }
     }
 }

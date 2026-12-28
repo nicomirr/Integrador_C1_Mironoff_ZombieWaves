@@ -12,9 +12,9 @@ namespace Game.Player
             _movement = new PlayerMovement(data.MovementData, rb);
         }
 
-        public void UpdateMovement(Vector2 direction)
+        public void UpdateMovement(Vector2 direction, bool isRunning)
         {
-            _movement.UpdateMovement(direction);
+            _movement.UpdateMovement(direction, isRunning);
         }
     }
 

@@ -1,12 +1,12 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Animations;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using UnityEngine;
-using UnityEditor;
-using UnityEditor.Animations;
 
 public class SpriteAnimationGenerator : AssetPostprocessor
 {
@@ -18,6 +18,8 @@ public class SpriteAnimationGenerator : AssetPostprocessor
     private const int FRAMES_PER_DIRECTION = 15;
     private const int DIRECTIONS_COUNT = 8;
     private const int FPS = 12;
+
+    private const int RANGE_ANIMATION_SPEED = 3;
 
     private static readonly string[] DIRECTIONS =
     {
@@ -282,7 +284,7 @@ public class SpriteAnimationGenerator : AssetPostprocessor
             clip = new AnimationClip();
 
         clip.name = animationName;
-        clip.frameRate = FPS;
+        clip.frameRate = FPS;                
 
         //Creamos un array que tenga la misma cantidad de elementos que los frames de
         //nuestra animación (15 en este caso). ObjectReferenceKeyFrame almacena
@@ -359,6 +361,9 @@ public class SpriteAnimationGenerator : AssetPostprocessor
             state = stateMachine.AddState(clip.name);
         
         state.motion = clip;
+
+        if (clip.name.Contains("Range"))
+            state.speed = RANGE_ANIMATION_SPEED;
 
         EditorUtility.SetDirty(state);
         EditorUtility.SetDirty(stateMachine);
