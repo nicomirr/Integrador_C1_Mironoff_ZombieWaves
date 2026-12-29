@@ -15,8 +15,7 @@ namespace Game.Player
 
         public override void Attack(Vector2 direction, LayerMask enemyLayer)
         {
-            RaycastHit2D hit = Physics2D.Raycast(_playerTransform.position, direction, _range, enemyLayer);
-            Debug.DrawRay(_playerTransform.position, direction.normalized * (hit ? hit.distance : _range), Color.red, 1f);
+            RaycastHit2D hit = Physics2D.Raycast(_playerTransform.position, direction.normalized, _range, enemyLayer);
 
             if (hit)
                 Debug.Log("Enemigo golpeado");

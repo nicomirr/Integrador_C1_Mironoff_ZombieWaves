@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23f3b68fcff28b148a6d44b5705ab154, type: 3}
   m_Name: Gun
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.RangedWeaponDataSo
-  _damage: 0
-  _range: 0
+  _weaponType: 2
+  _damage: 5
+  _range: 8
   _cooldownTime: 0
   _reloadTime: 0

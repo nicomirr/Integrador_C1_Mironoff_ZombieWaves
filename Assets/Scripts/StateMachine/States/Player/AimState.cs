@@ -8,12 +8,14 @@ namespace Game.Player.States
     public class AimState : PlayerState
     {
         private readonly PlayerLocomotionController _locomotionController;
+        private readonly PlayerCombatController _combatController;
 
         public AimState(StateMachine stateMachine, PlayerInputController inputController, PlayerDirectionController directionController, 
-            AnimationsController animationsController, PlayerLocomotionController locomotionController) 
+            AnimationsController animationsController, PlayerLocomotionController locomotionController, PlayerCombatController combatController) 
             : base(stateMachine, inputController, directionController, animationsController)
         {
             _locomotionController = locomotionController;
+            _combatController = combatController;
         }
 
         public override void EnterState()
@@ -24,8 +26,9 @@ namespace Game.Player.States
         public override void UpdateState()
         {
             UpdateAimDirection();
+            _combatController.UpdateAimLine(_directionController.AimDirection);
 
-            if(_inputController.PlayerInputs.AimReleased)
+            if (_inputController.PlayerInputs.AimReleased)
             {
                 Emit(PlayerSignal.AimReleased);
                 return;
@@ -43,6 +46,11 @@ namespace Game.Player.States
         public override void FixedUpdateState()
         {
             _locomotionController.UpdateMovement(Vector2.zero, false);
+        }
+
+        public override void ExitState()
+        {
+            _combatController.HideAimLine();
         }
     }
 }

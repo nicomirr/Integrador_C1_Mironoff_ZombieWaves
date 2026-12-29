@@ -62,11 +62,12 @@ namespace Game.Player.Brain
 
             PlayerLocomotionController locomotionController = new PlayerLocomotionController(_data.LocomotionData, GetComponent<Rigidbody2D>());
             PlayerDirectionController directionController = new PlayerDirectionController(_data.DirectionData, this.transform);
-            PlayerCombatController combatController = new PlayerCombatController(_data.CombatData, this.transform);
+            PlayerCombatController combatController = new PlayerCombatController(_data.CombatData, GetComponentInChildren<LineRenderer>());
 
             IdleState idleState = new IdleState(_stateMachine, _inputController, directionController, animationsController, locomotionController);
             WalkState walkState = new WalkState(_stateMachine, _inputController, directionController, animationsController, locomotionController);
-            AimState aimState = new AimState(_stateMachine, _inputController, directionController, animationsController, locomotionController);
+            AimState aimState = new AimState(_stateMachine, _inputController, directionController, animationsController, locomotionController,
+                combatController);
             AttackState attackState = new AttackState(_stateMachine, _inputController, directionController, animationsController, locomotionController,
                 combatController);
             RunState runState = new RunState(_stateMachine, _inputController, directionController, animationsController, locomotionController);

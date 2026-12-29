@@ -12,4 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0559070d7b48c0543a90b6c8de4b54cf, type: 3}
   m_Name: CombatControllerData
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.CombatControllerDataSo
-  _initialWeaponData: {fileID: 0}
+  _aimPositions:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _initialWeaponData: {fileID: 11400000, guid: 413843e832169754ea24a58782fbe438, type: 2}

@@ -10,6 +10,8 @@ namespace Game.Player
         protected readonly float _range;
         protected readonly float _cooldownTime;
 
+        public float Range => _range;
+
         public Weapon(Transform playerTransform, float damage, float range, float cooldownTime)
         {
             _playerTransform = playerTransform;

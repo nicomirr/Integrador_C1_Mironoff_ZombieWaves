@@ -15,3 +15,4 @@ MonoBehaviour:
   _animationsData: {fileID: 11400000, guid: b740fbf6c36c7d443b26d82b2874e86a, type: 2}
   _locomotionData: {fileID: 11400000, guid: 28f19a460c2892045870eb7d7011c47d, type: 2}
   _directionData: {fileID: 11400000, guid: 35ae368e7412f93479abf12ebbc10932, type: 2}
+  _combatData: {fileID: 11400000, guid: 76dee1c7d9e6f184fabf16fe4b31ca4e, type: 2}
