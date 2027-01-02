@@ -30,13 +30,13 @@ namespace Game.Player.States
 
             if (_inputController.PlayerInputs.Direction != Vector2.zero)
             {
-                Emit(PlayerSignal.Walk);
+                Emit(Signal.Walk);
                 return;
             }
 
             if(_inputController.PlayerInputs.AimHeld)
             {
-                Emit(PlayerSignal.AimHeld);
+                Emit(Signal.AimHeld);
                 return;
             }
 

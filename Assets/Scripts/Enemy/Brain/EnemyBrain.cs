@@ -1,9 +1,10 @@
-using Game.Animations;
-using Game.Data;
-using Game.Enemy.States;
-using Game.Player;
-using Game.States;
 using UnityEngine;
+using UnityEngine.AI;
+using Game.Core;
+using Game.Data;
+using Game.Animations;
+using Game.Enemy.States;
+using Game.States;
 
 namespace Game.Enemy
 {
@@ -43,15 +44,20 @@ namespace Game.Enemy
             AnimationsController animationsController = new AnimationsController(_data.AnimationsData, GetComponentInChildren<Animator>());
             EnemyDirectionController directionController = new EnemyDirectionController(_data.DirectionData);
             EnemyTargetingController targetingController = new EnemyTargetingController(_data.TargetingData, this.transform);
+            EnemyMovementController movementController = new EnemyMovementController(GetComponent<NavMeshAgent>());
 
-            EnemyIdleState idleState = new EnemyIdleState(_stateMachine, animationsController, directionController, targetingController);
+            EnemyIdleState idleState = new EnemyIdleState(_stateMachine, animationsController, directionController, 
+                targetingController, movementController);
+
+            EnemyWalkState walkState = new EnemyWalkState(_stateMachine, animationsController, directionController,
+                targetingController, movementController);
 
             _stateMachine.AddState(idleState);
         }
 
         private void CreateTransitions()
         {
-            
+            _stateMachine.AddTransition(typeof(EnemyIdleState), Signal.Walk, typeof(EnemyWalkState));
         }
         
     }

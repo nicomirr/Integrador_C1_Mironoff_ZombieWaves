@@ -7,7 +7,7 @@ namespace Game.States
     public class StateMachine
     {
         private readonly Dictionary<Type, State> _states = new();
-        private readonly Dictionary<(Type, PlayerSignal), Type> _transitions = new();
+        private readonly Dictionary<(Type, Signal), Type> _transitions = new();
 
         private State _currentState;
 
@@ -29,9 +29,9 @@ namespace Game.States
             _currentState.UpdateState();
         }
 
-        public void Fire(PlayerSignal signal)
+        public void Fire(Signal signal)
         {
-            (Type,PlayerSignal) key = (_currentState.GetType(), signal);
+            (Type,Signal) key = (_currentState.GetType(), signal);
 
             if(_transitions.TryGetValue(key, out Type nextState))
                 ChangeState(nextState);
@@ -51,7 +51,7 @@ namespace Game.States
             _states.Add(state.GetType(), state);             
         }
 
-        public void AddTransition(Type fromState, PlayerSignal signal, Type toState)
+        public void AddTransition(Type fromState, Signal signal, Type toState)
         {
             _transitions.Add((fromState, signal), toState);
         }

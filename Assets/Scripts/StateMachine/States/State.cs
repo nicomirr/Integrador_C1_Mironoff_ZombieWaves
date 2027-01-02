@@ -16,7 +16,7 @@ namespace Game.States
         public virtual void UpdateState() { }
         public virtual void ExitState() { }
 
-        protected void Emit(PlayerSignal signal)
+        protected void Emit(Signal signal)
         {
             _stateMachine.Fire(signal);
         }

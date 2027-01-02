@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc4600795ab45f4499de20e580b25f9b, type: 3}
   m_Name: EnemyBrainData
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.EnemyBrainDataSo
-  _animationsData: {fileID: 0}
+  _animationsData: {fileID: 11400000, guid: debbe3a8d7a43894093432912d7747cc, type: 2}
   _directionData: {fileID: 11400000, guid: 35ae368e7412f93479abf12ebbc10932, type: 2}
   _targetingData: {fileID: 11400000, guid: 9aa8185e4c0cfc54c8b5dc6d7a495104, type: 2}

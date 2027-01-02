@@ -30,9 +30,9 @@ namespace Game.Player.States
                 return;
 
             if (_inputController.PlayerInputs.AimHeld)
-                Emit(PlayerSignal.AimHeld);
+                Emit(Signal.AimHeld);
             else
-                Emit(PlayerSignal.AimReleased);
+                Emit(Signal.AimReleased);
         }
 
         public override void FixedUpdateState()

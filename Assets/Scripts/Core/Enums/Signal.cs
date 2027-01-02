@@ -1,6 +1,6 @@
 namespace Game.Core
 {
-    public enum PlayerSignal
+    public enum Signal
     {
         None = 0,
         Walk,

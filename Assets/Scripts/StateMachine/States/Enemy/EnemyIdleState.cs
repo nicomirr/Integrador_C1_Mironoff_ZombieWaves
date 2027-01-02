@@ -1,3 +1,4 @@
+using UnityEngine;
 using Game.Core;
 using Game.Animations;
 using Game.States;
@@ -7,8 +8,8 @@ namespace Game.Enemy.States
     public sealed class EnemyIdleState : EnemyState
     {
         public EnemyIdleState(StateMachine stateMachine, AnimationsController animationsController, EnemyDirectionController directionController,
-            EnemyTargetingController targetingController) 
-            : base(stateMachine, animationsController, directionController, targetingController)
+            EnemyTargetingController targetingController, EnemyMovementController movementController) 
+            : base(stateMachine, animationsController, directionController, targetingController, movementController)
         {
         }
 
@@ -19,7 +20,16 @@ namespace Game.Enemy.States
 
         public override void UpdateState()
         {
+            _targetController.DetectTarget();
             UpdateMovementDirection();
+
+            if(_targetController.Target != null)
+            {
+                Emit(Signal.Walk);
+                return;
+            }
+
+            UpdateAnimation(AnimationStateType.ZombieIdle);
         }
     }
 

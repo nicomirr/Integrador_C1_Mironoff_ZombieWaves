@@ -27,19 +27,19 @@ namespace Game.Player.States
 
             if (_inputController.PlayerInputs.Direction == Vector2.zero)
             {
-                Emit(PlayerSignal.Stop);
+                Emit(Signal.Stop);
                 return;
             }
 
             if (_inputController.PlayerInputs.RunReleased)
             {
-                Emit(PlayerSignal.RunReleased);
+                Emit(Signal.RunReleased);
                 return;
             }
 
             if (_inputController.PlayerInputs.AimHeld)
             {
-                Emit(PlayerSignal.AimHeld);
+                Emit(Signal.AimHeld);
                 return;
             }
 

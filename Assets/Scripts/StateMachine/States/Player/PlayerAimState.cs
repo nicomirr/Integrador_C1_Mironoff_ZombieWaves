@@ -30,13 +30,13 @@ namespace Game.Player.States
 
             if (_inputController.PlayerInputs.AimReleased)
             {
-                Emit(PlayerSignal.AimReleased);
+                Emit(Signal.AimReleased);
                 return;
             }
 
             if(_inputController.PlayerInputs.AttackPressed)
             {
-                Emit(PlayerSignal.Attack);
+                Emit(Signal.Attack);
                 return;
             }
 

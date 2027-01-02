@@ -81,22 +81,22 @@ namespace Game.Player.Brain
 
         private void CreateTransitions()
         {
-            _stateMachine.AddTransition(typeof(PlayerIdleState), PlayerSignal.Walk, typeof(WalkState));
-            _stateMachine.AddTransition(typeof(PlayerIdleState), PlayerSignal.AimHeld, typeof(PlayerAimState));
+            _stateMachine.AddTransition(typeof(PlayerIdleState), Signal.Walk, typeof(WalkState));
+            _stateMachine.AddTransition(typeof(PlayerIdleState), Signal.AimHeld, typeof(PlayerAimState));
 
-            _stateMachine.AddTransition(typeof(WalkState), PlayerSignal.Stop, typeof(PlayerIdleState));
-            _stateMachine.AddTransition(typeof(WalkState), PlayerSignal.AimHeld, typeof(PlayerAimState));
-            _stateMachine.AddTransition(typeof(WalkState), PlayerSignal.RunHeld, typeof(PlayerRunState));
+            _stateMachine.AddTransition(typeof(WalkState), Signal.Stop, typeof(PlayerIdleState));
+            _stateMachine.AddTransition(typeof(WalkState), Signal.AimHeld, typeof(PlayerAimState));
+            _stateMachine.AddTransition(typeof(WalkState), Signal.RunHeld, typeof(PlayerRunState));
 
-            _stateMachine.AddTransition(typeof(PlayerAimState), PlayerSignal.AimReleased, typeof(PlayerIdleState));
-            _stateMachine.AddTransition(typeof(PlayerAimState), PlayerSignal.Attack, typeof(PlayerAttackState));
+            _stateMachine.AddTransition(typeof(PlayerAimState), Signal.AimReleased, typeof(PlayerIdleState));
+            _stateMachine.AddTransition(typeof(PlayerAimState), Signal.Attack, typeof(PlayerAttackState));
 
-            _stateMachine.AddTransition(typeof(PlayerAttackState), PlayerSignal.AimHeld, typeof(PlayerAimState));
-            _stateMachine.AddTransition(typeof(PlayerAttackState), PlayerSignal.AimReleased, typeof(PlayerIdleState));
+            _stateMachine.AddTransition(typeof(PlayerAttackState), Signal.AimHeld, typeof(PlayerAimState));
+            _stateMachine.AddTransition(typeof(PlayerAttackState), Signal.AimReleased, typeof(PlayerIdleState));
 
-            _stateMachine.AddTransition(typeof(PlayerRunState), PlayerSignal.Stop, typeof(PlayerIdleState));
-            _stateMachine.AddTransition(typeof(PlayerRunState), PlayerSignal.RunReleased, typeof(WalkState));
-            _stateMachine.AddTransition(typeof(PlayerRunState), PlayerSignal.AimHeld, typeof(PlayerAimState));
+            _stateMachine.AddTransition(typeof(PlayerRunState), Signal.Stop, typeof(PlayerIdleState));
+            _stateMachine.AddTransition(typeof(PlayerRunState), Signal.RunReleased, typeof(WalkState));
+            _stateMachine.AddTransition(typeof(PlayerRunState), Signal.AimHeld, typeof(PlayerAimState));
 
         }
     }
