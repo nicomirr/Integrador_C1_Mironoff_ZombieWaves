@@ -1,8 +1,8 @@
-using Game.Core;
-using Game.Data;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
+using Game.Core;
+using Game.Data;
 
 namespace Game.Player
 {
@@ -18,7 +18,7 @@ namespace Game.Player
         private Vector2 _aimDirection;
         public Vector2 AimDirection => _aimDirection;
 
-        public PlayerDirectionController(PlayerDirectionControllerDataSo data, Transform playerTransform)
+        public PlayerDirectionController(DirectionControllerDataSo data, Transform playerTransform)
         {
             foreach(DirectionDataSo directionData in data.Directions)
             {
@@ -30,7 +30,7 @@ namespace Game.Player
             _playerTransform = playerTransform;
         }
 
-        public void CalculateMovementDirection(Vector2Int direction)
+        public void ChangeMovementDirection(Vector2Int direction)
         {
             if (direction == Vector2.zero)
                 return;
@@ -53,7 +53,7 @@ namespace Game.Player
             int y = mousePositionRelativeToPlayer.y > 0.15f ? 1 :
                     mousePositionRelativeToPlayer.y < -0.15f ? -1 : 0;
 
-            CalculateMovementDirection(new Vector2Int(x, y));
+            ChangeMovementDirection(new Vector2Int(x, y));
         }
 
     }

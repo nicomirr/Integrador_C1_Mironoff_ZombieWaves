@@ -8,11 +8,11 @@ namespace Game.Data
         [SerializeField] private AnimationsControllerDataSo _animationsData;
         public AnimationsControllerDataSo AnimationsData => _animationsData;
 
+        [SerializeField] private DirectionControllerDataSo _directionData;
+        public DirectionControllerDataSo DirectionData => _directionData;
+
         [SerializeField] private PlayerLocomotionControllerDataSo _locomotionData;
         public PlayerLocomotionControllerDataSo LocomotionData => _locomotionData;
-
-        [SerializeField] private PlayerDirectionControllerDataSo _directionData;
-        public PlayerDirectionControllerDataSo DirectionData => _directionData;
 
         [SerializeField] private PlayerCombatControllerDataSo _combatData;
         public PlayerCombatControllerDataSo CombatData => _combatData;

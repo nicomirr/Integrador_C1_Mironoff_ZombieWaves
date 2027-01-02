@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: W
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.AimPositionSo
   _aimDirection: {x: -1, y: 0}
-  _aimPosition: {x: -0.464, y: 0.443}
+  _aimPosition: {x: -0.437, y: 0.449}

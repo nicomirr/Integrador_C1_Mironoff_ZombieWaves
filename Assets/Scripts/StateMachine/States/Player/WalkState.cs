@@ -5,7 +5,7 @@ using Game.States;
 
 namespace Game.Player.States
 {
-    public class WalkState : PlayerState
+    public sealed class WalkState : PlayerState
     {
         private readonly PlayerLocomotionController _locomotionController;
 

@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: CombatControllerData
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.CombatControllerDataSo
   _aimPositions:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: bbd6c7c7df8e03c4ead055f5c5dceb8c, type: 2}
+  - {fileID: 11400000, guid: 1be25b623363aa14f9323d5e9ffe13ec, type: 2}
+  - {fileID: 11400000, guid: 1925fa5124474bb4d8919ec09362a0a8, type: 2}
+  - {fileID: 11400000, guid: b9544bed554ae1d4487357feee9d12db, type: 2}
+  - {fileID: 11400000, guid: f2fe06a6f5b3c1c4d9663e8e3881bb91, type: 2}
+  - {fileID: 11400000, guid: 50e10d6fd1144c04e9848735bb891c7b, type: 2}
+  - {fileID: 11400000, guid: 018e1452cd6fb994983d928a26d2e4ea, type: 2}
+  - {fileID: 11400000, guid: d25b7169204d8c8428cf60823f60812f, type: 2}
   _enemyLayer:
     serializedVersion: 2
     m_Bits: 64

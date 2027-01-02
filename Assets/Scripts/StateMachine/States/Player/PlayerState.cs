@@ -22,7 +22,7 @@ namespace Game.Player.States
 
         protected void UpdateMovementDirection()
         {
-            _directionController.CalculateMovementDirection(Vector2Int.RoundToInt(_inputController.PlayerInputs.Direction));
+            _directionController.ChangeMovementDirection(Vector2Int.RoundToInt(_inputController.PlayerInputs.Direction));
         }
 
         protected void UpdateAimDirection()
